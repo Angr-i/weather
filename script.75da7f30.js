@@ -119,7 +119,11 @@ parcelRequire = (function (modules, cache, entry, globalName) {
   return newRequire;
 })({"script.js":[function(require,module,exports) {
 var weather = {
-  "apikey": "812fc2ee61bc84d5d3039ae10241a1e3",
+  "apikey": localStorage.getItem("owmApiKey") || (function () {
+    var key = prompt("Введіть свій ключ OpenWeatherMap API");
+    if (key) localStorage.setItem("owmApiKey", key);
+    return key || "";
+  })(),
   fetchWeather: function fetchWeather(city) {
     var _this = this;
 
